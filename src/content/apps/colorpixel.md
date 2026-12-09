@@ -19,7 +19,7 @@ order: 21
 featured: false
 
 # Privacy — keys from src/lib/privacy.ts. Check these match what the app ships!
-sdks: [admob]
+sdks: []
 permissions: [photos-add]
 kids: false
 # privacyNotes: "Anything specific about this app's data."

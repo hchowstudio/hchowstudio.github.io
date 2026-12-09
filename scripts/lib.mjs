@@ -69,7 +69,11 @@ export const yamlList = (arr) => (arr.length ? '\n' + arr.map((s) => `  - ${s}`)
 
 const isHeading = (s) =>
   s.length < 70 && !/[.!?:,]$/.test(s) && !/^[-•*]/.test(s) && s.split(/\s+/).length <= 9;
-const title = (s) => (s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : s.replace(/:$/, ''));
+const SMALL = /^(a|an|and|as|at|by|for|in|of|on|or|the|to|with)$/;
+const title = (s) =>
+  s === s.toUpperCase()
+    ? s.toLowerCase().split(' ').map((w, i) => (i && SMALL.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
+    : s.replace(/:$/, '');
 
 export function descriptionToMarkdown(desc) {
   const out = [];
@@ -80,6 +84,14 @@ export function descriptionToMarkdown(desc) {
     if (/^https?:\/\/\S+$/.test(s)) continue;
     if (/^(terms of use|terms|terms & conditions|privacy policy|eula|privacy)\s*:?\s*(https?:\/\/\S+)?$/i.test(s)) continue;
     if (first) { out.push(s); first = false; continue; }
+    // "TEMPLATES Start from…" → heading + paragraph (label run into the text)
+    const lead = s.match(/^((?:[A-Z][A-Z0-9&'’-]*\s+)*[A-Z][A-Z0-9&'’-]*)\s+([A-Z][a-z].*)$/);
+    if (lead && lead[1].replace(/[^A-Z]/g, '').length >= 4) {
+      out.push('', `### ${title(lead[1])}`, '');
+      const m = lead[2].match(/^([^:.]{2,40}):\s+(.+)$/);
+      out.push(m ? `- **${m[1]}:** ${m[2]}` : lead[2]);
+      continue;
+    }
     if (s.includes('•')) {
       const [head, ...items] = s.split('•');
       if (head.trim()) out.push('', `### ${title(head.trim())}`, '');
