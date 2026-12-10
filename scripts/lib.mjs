@@ -74,6 +74,8 @@ const title = (s) =>
   s === s.toUpperCase()
     ? s.toLowerCase().split(' ').map((w, i) => (i && SMALL.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
     : s.replace(/:$/, '');
+const BRANDS = { iphone: 'iPhone', ipad: 'iPad', ios: 'iOS', ipados: 'iPadOS', watchos: 'watchOS', pdf: 'PDF', ocr: 'OCR', qr: 'QR', ai: 'AI', tv: 'TV' };
+const heading = (s) => title(s).replace(/\b[A-Za-z]+\b/g, (w) => BRANDS[w.toLowerCase()] ?? w);
 
 export function descriptionToMarkdown(desc) {
   const out = [];
@@ -87,14 +89,14 @@ export function descriptionToMarkdown(desc) {
     // "TEMPLATES Start from…" → heading + paragraph (label run into the text)
     const lead = s.match(/^((?:[A-Z][A-Z0-9&'’-]*\s+)*[A-Z][A-Z0-9&'’-]*)\s+([A-Z][a-z].*)$/);
     if (lead && lead[1].replace(/[^A-Z]/g, '').length >= 4) {
-      out.push('', `### ${title(lead[1])}`, '');
+      out.push('', `### ${heading(lead[1])}`, '');
       const m = lead[2].match(/^([^:.]{2,40}):\s+(.+)$/);
       out.push(m ? `- **${m[1]}:** ${m[2]}` : lead[2]);
       continue;
     }
     if (s.includes('•')) {
       const [head, ...items] = s.split('•');
-      if (head.trim()) out.push('', `### ${title(head.trim())}`, '');
+      if (head.trim()) out.push('', `### ${heading(head.trim())}`, '');
       items.map((x) => x.trim()).filter(Boolean).forEach((x) => out.push(`- ${x}`));
     } else if (/^[-*]\s/.test(s)) {
       const item = s.slice(2).trim();
@@ -104,7 +106,7 @@ export function descriptionToMarkdown(desc) {
       const m = s.match(/^([^:.]{2,40}):\s+(.+)$/);
       out.push(`- **${m[1]}:** ${m[2]}`);
     } else if ((s === s.toUpperCase() && /[A-Z]/.test(s) && s.length < 70) || isHeading(s)) {
-      out.push('', `### ${title(s)}`, '');
+      out.push('', `### ${heading(s)}`, '');
     } else {
       out.push(s);
     }
