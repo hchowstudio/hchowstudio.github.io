@@ -26,6 +26,11 @@ export const SDKS: Record<string, Sdk> = {
     use: 'Runs online private rooms. The room code, the nickname you choose and your game moves are sent to the game server only to sync the match with the other players.',
     href: 'https://supabase.com/privacy',
   },
+  'supabase-matches': {
+    name: 'Supabase',
+    use: 'Runs online play: quick matches, open tables, private rooms, ratings and live viewing. The name and avatar you pick, your rating and your game moves are sent to the game server to make these work.',
+    href: 'https://supabase.com/privacy',
+  },
   revenuecat: {
     name: 'RevenueCat',
     use: 'Processes in-app purchase and subscription status. Payments themselves are handled by Apple.',
@@ -41,6 +46,7 @@ export const PERMISSIONS: Record<string, { name: string; use: string }> = {
   microphone: { name: 'Microphone', use: 'Used only while you record your voice to practice. Recordings stay on your device.' },
   speech: { name: 'Speech recognition', use: 'Turns your recorded voice into text so the app can compare it with the target phrase. Processed by Apple’s speech recognition service.' },
   'local-network': { name: 'Local Network', use: 'Used to find compatible TVs on your Wi-Fi network and to send them your remote commands and the content you choose to cast.' },
+  'local-network-play': { name: 'Local Network and Bluetooth', use: 'Used only for nearby play, to find and connect to another player’s phone in the same room.' },
   'photos-cast': { name: 'Photo library', use: 'Used to cast the photos and videos you choose to your TV.' },
   'microphone-voice': { name: 'Microphone', use: 'Used only while you use voice search or voice commands for your TV.' },
   notifications: { name: 'Notifications', use: 'Optional reminders. You can turn them off in Settings.' },
