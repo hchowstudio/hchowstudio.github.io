@@ -28,7 +28,7 @@ featured: false
 sdks: [admob, supabase-matches]            # admob | meta-audience | firebase | supabase | revenuecat — [] for none
 permissions: [camera-board, photos, local-network-play, notifications-room]          # camera | photos | photos-add | health | notifications
 kids: false              # true adds child-directed (COPPA) wording
-privacyNotes: "Online play is anonymous: there is no account or sign-up, and you write your own nickname. Other players can see your nickname, avatar, rating and games, so please don't use your real name. Purchases are handled by Apple, and we never see your payment details."
+privacyNotes: "Online play is anonymous: there is no account or sign-up, and you write your own nickname. Other players can see your nickname, avatar, rating and games, so please don't use your real name. Board scans, from the camera or a photo, are processed on your device and never uploaded. Purchases are handled by Apple, and we never see your payment details."
 
 faq: []
 icon: /images/apps/xiangqi-go/icon.png
