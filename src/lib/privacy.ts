@@ -31,6 +31,11 @@ export const SDKS: Record<string, Sdk> = {
     use: 'Runs online play: quick matches, open tables, private rooms, ratings and live viewing. The nickname and avatar you choose, your rating and your game moves are sent to the game server to make these work.',
     href: 'https://supabase.com/privacy',
   },
+  'supabase-pictures': {
+    name: 'Supabase',
+    use: 'Delivers new pictures to the app. The app only downloads them and does not send your designs, photos or progress.',
+    href: 'https://supabase.com/privacy',
+  },
   revenuecat: {
     name: 'RevenueCat',
     use: 'Processes in-app purchase and subscription status. Payments themselves are handled by Apple.',
@@ -49,6 +54,10 @@ export const PERMISSIONS: Record<string, { name: string; use: string }> = {
   'local-network-play': { name: 'Local Network and Bluetooth', use: 'Used only for nearby play, to find and connect to another player’s phone in the same room.' },
   'camera-board': { name: 'Camera', use: 'Used only while you scan a board or a book diagram to turn it into a puzzle.' },
   'notifications-room': { name: 'Notifications', use: 'Optional. Used to alert you about a game room you opened while you wait for an opponent. You can turn them off in Settings.' },
+  'photos-add-room': { name: 'Save to Photos', use: 'Add-only access, used when you save a photo or time-lapse video of your room. The app cannot read your library.' },
+  'camera-pattern': { name: 'Camera', use: 'Used only when you take a photo to turn it into a bead pattern. The photo stays on your device.' },
+  'photos-pattern': { name: 'Photos you choose', use: 'You pick a photo with the iOS photo picker to turn it into a bead pattern. The app only receives the photo you pick and cannot see the rest of your library.' },
+  'photos-add-design': { name: 'Save to Photos', use: 'Add-only access, used when you save your design. The app cannot read your library.' },
   'photos-cast': { name: 'Photo library', use: 'Used to cast the photos and videos you choose to your TV.' },
   'microphone-voice': { name: 'Microphone', use: 'Used only while you use voice search or voice commands for your TV.' },
   notifications: { name: 'Notifications', use: 'Optional reminders. You can turn them off in Settings.' },
